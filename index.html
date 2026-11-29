@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SM PRODUCTION | MSTS Add-ons</title>
+<meta name="description" content="MSTS locomotives, coaches, routes and sounds from SM PRODUCTION.">
+<style>
+:root{--bg:#080d16;--panel:#111b2b;--panel2:#17243a;--gold:#ffd23f;--blue:#1769d2;--text:#f5f7fb;--muted:#aebbd0;--line:#29384e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f8;color:#172033;font-family:Arial,Helvetica,sans-serif}a{color:inherit}
+header{height:auto;min-height:84px;background:#101317;color:white;display:flex;align-items:center;justify-content:space-between;padding:16px 6%;position:sticky;top:0;z-index:20;box-shadow:0 5px 22px #0003}
+.brand{font-weight:900;font-size:28px;letter-spacing:1px}.brand b{color:#ed563f}.brand small{display:block;font-size:10px;letter-spacing:4px;color:#9cb5d5;margin-top:5px}
+nav{display:flex;gap:23px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;font-weight:700;font-size:13px;color:#f5f5f5}nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid #526078;color:white;border-radius:8px;padding:8px 12px}
+.hero{min-height:520px;display:flex;align-items:center;padding:70px 7%;color:white;background:linear-gradient(90deg,rgba(3,13,32,.97),rgba(5,24,58,.78),rgba(3,12,25,.25)),url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-inner{max-width:780px}.eyebrow{color:var(--gold);font-weight:900;letter-spacing:3px;font-size:15px}.hero h1{font-size:clamp(44px,7vw,82px);line-height:1.02;margin:20px 0}.hero p{font-size:20px;line-height:1.55;max-width:700px;color:#e0e8f5}.btn{display:inline-block;background:var(--gold);color:#161616;text-decoration:none;border:0;border-radius:10px;padding:15px 24px;font-weight:900;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.blue{background:#1769d2;color:white}.btn.dark{background:#1a293e;color:white}
+section{padding:64px 7%}.section-title{text-align:center;margin:0 0 10px;font-size:34px;color:#17243a}.section-sub{text-align:center;color:#65748a;margin:0 auto 34px;max-width:700px;line-height:1.6}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category{background:white;padding:26px 20px;border-radius:15px;box-shadow:0 8px 28px #1b2a4212;text-align:center;border:1px solid #e8edf4}.category .ico{font-size:38px}.category h3{margin:12px 0 6px}.category p{font-size:13px;color:#6d7b8e;margin:0}
+#products{background:#edf1f6}.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid #cbd5e1;background:white;color:#26364e;padding:9px 15px;border-radius:30px;cursor:pointer;font-weight:700}.filter.active{background:#172b48;color:white;border-color:#172b48}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #1b2a4212}.product img{width:100%;height:180px;object-fit:cover;background:#dce5f0}.product-body{padding:18px}.product-body h3{margin:0 0 8px}.product-body p{color:#65748a;line-height:1.5;font-size:14px;min-height:42px}.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}.price{font-weight:900;color:#1458a5}.tag{font-size:11px;font-weight:800;padding:6px 9px;border-radius:30px;background:#e5f4eb;color:#16713b}.empty{grid-column:1/-1;text-align:center;padding:35px;background:white;border-radius:12px;color:#65748a}
+.about{background:#fff}.about-box{max-width:850px;margin:auto;text-align:center;line-height:1.8;color:#5e6c80}
+.contact{background:#0d1a2c;color:white;text-align:center}.contact .section-title{color:white}.contact .section-sub{color:#b5c2d5}.contact-info{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:20px}
+footer{background:#070d16;color:#9aa9bd;text-align:center;padding:25px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:50;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-card{background:white;border-radius:16px;padding:25px;width:min(480px,100%);max-height:90vh;overflow:auto}.modal-card h2{margin-top:0}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.field textarea{min-height:75px}.row{display:flex;gap:10px}.row>*{flex:1}.admin-tools{display:none;background:#e8eef7;padding:15px 7%;gap:10px;flex-wrap:wrap}.admin-tools.show{display:flex}.admin-tools button{padding:9px 13px;border:0;border-radius:8px;background:#1a365d;color:white;cursor:pointer}.admin-note{font-size:12px;color:#65748a}
+@media(max-width:850px){.categories{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}nav{gap:12px}}
+@media(max-width:600px){header{align-items:flex-start}.menu{display:block}nav{display:none;position:absolute;top:75px;left:0;right:0;background:#101317;padding:18px 6%;flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{min-height:450px}.hero p{font-size:17px}.categories,.product-grid{grid-template-columns:1fr}section{padding:48px 6%}.row{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" style="text-decoration:none"><b>SM</b> PRODUCTION<small>DRIVE YOUR PASSION</small></a>
+  <button class="menu" id="menuBtn">MENU</button>
+  <nav id="nav"><a href="#home">HOME</a><a href="#categories">CATEGORIES</a><a href="#products">PRODUCTS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a><a href="#" id="adminOpen">ADMIN</a></nav>
+</header>
+<div class="admin-tools" id="adminTools">
+  <strong>Admin mode</strong><button id="addProduct">+ Add product</button><button id="editSite">Edit website details</button><button id="adminLogout">Logout</button><span class="admin-note">Changes are saved in this browser only until Supabase is connected.</span>
+</div>
+<main>
+<section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">MSTS ADD-ONS FOR RAILFANS</div><h1 id="heroTitle">SM PRODUCTION</h1><p id="heroText">Discover Indian railway routes, locomotives and coaches for Microsoft Train Simulator.</p><a class="btn" href="#products">EXPLORE PRODUCTS</a></div></section>
+<section id="categories"><h2 class="section-title">Browse Categories</h2><p class="section-sub">Explore our MSTS add-ons by category.</p><div class="categories">
+<div class="category"><div class="ico">🚆</div><h3>Locomotives</h3><p>Diesel and electric locomotives</p></div>
+<div class="category"><div class="ico">🚃</div><h3>Coaches</h3><p>Passenger and special coaches</p></div>
+<div class="category"><div class="ico">🛤️</div><h3>Routes</h3><p>Railway routes and activities</p></div>
+<div class="category"><div class="ico">🔊</div><h3>Sounds</h3><p>Immersive simulator sounds</p></div>
+</div></section>
+<section id="products"><h2 class="section-title">Our Products</h2><p class="section-sub">Free and payware add-ons. Contact us for product information and orders.</p>
+<div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Locomotives">Locomotives</button><button class="filter" data-filter="Coaches">Coaches</button><button class="filter" data-filter="Routes">Routes</button><button class="filter" data-filter="Sounds">Sounds</button><button class="filter" data-filter="Free">Free</button><button class="filter" data-filter="Payware">Payware</button></div>
+<div class="product-grid" id="productGrid"><div class="empty">Products will be listed here. Please contact SM PRODUCTION for current releases.</div></div>
+</section>
+<section class="about" id="about"><h2 class="section-title">About SM PRODUCTION</h2><p class="section-sub">Drive your passion for railway simulation.</p><div class="about-box" id="aboutText">SM PRODUCTION shares MSTS add-ons for railway simulation fans, including locomotives, coaches, routes and sounds. Follow our updates and contact us for product details.</div></section>
+<section class="contact" id="contact"><h2 class="section-title">Contact Us</h2><p class="section-sub">For product details and orders, contact us directly.</p><div class="contact-info"><span id="emailText">idsuriya2006@gmail.com</span><span>•</span><span id="phoneText">+91 79044 30378</span></div><a class="btn" id="waLink" href="https://wa.me/917904430378" target="_blank" rel="noopener">ORDER ON WHATSAPP</a></section>
+</main><footer>© <span id="year"></span> SM PRODUCTION. All rights reserved.</footer>
+
+<div class="modal" id="loginModal"><div class="modal-card"><h2>Admin Login</h2><p class="admin-note">Login is available after the secure Supabase setup.</p><div class="field"><label>Email or username</label><input id="loginName" autocomplete="username" placeholder="Enter email or username"></div><div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password"></div><button class="btn blue" id="loginBtn">Login</button> <button class="btn dark" id="closeLogin">Close</button><p id="loginMsg" class="admin-note"></p></div></div>
+<div class="modal" id="productModal"><div class="modal-card"><h2 id="productModalTitle">Add product</h2><div class="field"><label>Product name</label><input id="pName"></div><div class="row"><div class="field"><label>Category</label><select id="pCategory"><option>Locomotives</option><option>Coaches</option><option>Routes</option><option>Sounds</option></select></div><div class="field"><label>Type</label><select id="pType"><option>Free</option><option>Payware</option></select></div></div><div class="field"><label>Price (optional)</label><input id="pPrice" placeholder="e.g. ₹250 or Free"></div><div class="field"><label>Image URL (optional)</label><input id="pImage" placeholder="https://..."></div><div class="field"><label>Description</label><textarea id="pDesc"></textarea></div><button class="btn blue" id="saveProduct">Save product</button> <button class="btn dark" id="cancelProduct">Cancel</button></div></div>
+<div class="modal" id="siteModal"><div class="modal-card"><h2>Edit website details</h2><div class="field"><label>Home title</label><input id="sTitle"></div><div class="field"><label>Home description</label><textarea id="sDesc"></textarea></div><div class="field"><label>About text</label><textarea id="sAbout"></textarea></div><button class="btn blue" id="saveSite">Save</button> <button class="btn dark" id="cancelSite">Cancel</button></div></div>
+<script>
+const WA_NUMBER='917904430378';
+const $=id=>document.getElementById(id);
+let products=JSON.parse(localStorage.getItem('sm_products')||'[]');
+let site=JSON.parse(localStorage.getItem('sm_site')||'{}');
+let editing=-1, activeFilter='All', admin=false;
+$('year').textContent=new Date().getFullYear();
+$('menuBtn').onclick=()=>$('nav').classList.toggle('open');
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));
+function applySite(){ $('heroTitle').textContent=site.title||'SM PRODUCTION';$('heroText').textContent=site.desc||'Discover Indian railway routes, locomotives and coaches for Microsoft Train Simulator.';$('aboutText').textContent=site.about||'SM PRODUCTION shares MSTS add-ons for railway simulation fans, including locomotives, coaches, routes and sounds. Follow our updates and contact us for product details.'; }
+function render(){let list=products.filter(p=>activeFilter==='All'||p.category===activeFilter||p.type===activeFilter);$('productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><img src="${esc(p.image||'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=70')}" alt="${esc(p.name)}" onerror="this.style.display='none'"><div class="product-body"><span class="tag">${esc(p.type)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||'Contact us for more details.')}</p><div class="meta"><span class="price">${esc(p.price|| (p.type==='Free'?'Free':'Contact for price'))}</span><a class="btn blue" style="padding:9px 12px;font-size:12px" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello SM PRODUCTION, I am interested in '+p.name)}">Enquire</a></div>${admin?`<div style="margin-top:12px"><button onclick="editProduct(${products.indexOf(p)})">Edit</button> <button onclick="deleteProduct(${products.indexOf(p)})">Delete</button></div>`:''}</div></article>`).join(''):'<div class="empty">No products in this category yet. Please check back soon or contact us on WhatsApp.</div>'; }
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('adminOpen').onclick=e=>{e.preventDefault();$('loginModal').classList.add('show');};
+$('closeLogin').onclick=()=>$('loginModal').classList.remove('show');
+$('loginBtn').onclick=()=>{$('loginMsg').textContent='Admin authentication is not connected yet. Complete the Supabase setup from README-SETUP.txt before using Admin Login.';};
+function setAdmin(v){admin=v;$('adminTools').classList.toggle('show',v);render();}
+$('adminLogout').onclick=()=>setAdmin(false);
+$('addProduct').onclick=()=>openProduct(-1);
+function openProduct(i){editing=i;let p=i<0?{}:products[i];$('productModalTitle').textContent=i<0?'Add product':'Edit product';$('pName').value=p.name||'';$('pCategory').value=p.category||'Locomotives';$('pType').value=p.type||'Free';$('pPrice').value=p.price||'';$('pImage').value=p.image||'';$('pDesc').value=p.desc||'';$('productModal').classList.add('show');}
+window.editProduct=openProduct;
+window.deleteProduct=i=>{if(confirm('Delete this product?')){products.splice(i,1);localStorage.setItem('sm_products',JSON.stringify(products));render();}};
+$('cancelProduct').onclick=()=>$('productModal').classList.remove('show');
+$('saveProduct').onclick=()=>{let p={name:$('pName').value.trim(),category:$('pCategory').value,type:$('pType').value,price:$('pPrice').value.trim(),image:$('pImage').value.trim(),desc:$('pDesc').value.trim()};if(!p.name){alert('Enter product name');return;}if(editing<0)products.push(p);else products[editing]=p;localStorage.setItem('sm_products',JSON.stringify(products));$('productModal').classList.remove('show');render();};
+$('editSite').onclick=()=>{$('sTitle').value=site.title||$('heroTitle').textContent;$('sDesc').value=site.desc||$('heroText').textContent;$('sAbout').value=site.about||$('aboutText').textContent;$('siteModal').classList.add('show');};
+$('cancelSite').onclick=()=>$('siteModal').classList.remove('show');
+$('saveSite').onclick=()=>{site={title:$('sTitle').value,desc:$('sDesc').value,about:$('sAbout').value};localStorage.setItem('sm_site',JSON.stringify(site));applySite();$('siteModal').classList.remove('show');};
+$('waLink').href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent('Hello SM PRODUCTION, I want to enquire about MSTS add-ons.');
+applySite();render();
+</script>
+</body></html>
